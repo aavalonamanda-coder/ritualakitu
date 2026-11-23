@@ -352,6 +352,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .tk__lote--botao { display: block; padding: var(--space-3); background: var(--combo); color: var(--destaque-texto); border: var(--stroke-hair) solid var(--combo); text-decoration: none; text-align: left; line-height: 15px; transition: background-color 160ms ease, border-color 160ms ease; }
 .tk__lote--botao:hover { background: var(--combo-hover); border-color: var(--combo-hover); }
 /* a seta encosta à direita, na última linha do texto (ou logo abaixo, se não couber) */
+/* combo ocupa as duas colunas ao lado do valor */
+.tk__lote--combo { grid-column: span 2; }
+/* aviso para quem já comprou o workshop: fora do ingresso, logo abaixo dele, com asterisco grande */
+.tk-nota { display: flex; align-items: flex-start; gap: var(--space-4); max-width: 528px; margin-top: var(--space-4); color: var(--ink); text-decoration: none; text-align: left; font-family: var(--font-sans); font-size: 17px; line-height: 1.45; }
+.tk-nota span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tk-nota:hover span { text-decoration-thickness: 2px; }
+.tk-nota__ast { flex: none; width: 36px; height: 36px; margin-top: 2px; }
+.final .ac-section__inner > .tk-nota { margin-top: var(--space-4); }
 .tk__seta { float: right; width: 18px; height: 12px; margin: 2px 0 0 var(--space-2); }
 /* combo: "COMBO 10% OFF" em destaque, no estilo do título do ingresso; nome do combo menor; o que ele inclui entre colchetes */
 .tk__combo-tag { display: block; font-family: var(--font-sans); font-size: 20px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
@@ -366,10 +374,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
   .tk__lote { padding: var(--space-3) 6px; gap: var(--space-2); }
   .tk .tk__value { font-size: min(40px, calc(((100vw - 98px) / 3 - 36px) / 1.75)); }
   .tk .tk__value .cur { display: block; margin: 0 0 4px; font-size: 13px; vertical-align: baseline; }
-  /* celular: valor e combo lado a lado, em quadrados de meia largura; o botão da equipe ocupa a linha de baixo inteira.
+  /* celular: valor e combo lado a lado, em quadrados de meia largura.
      o "R$" volta para o lado do número, como no computador, e o valor cresce até no máximo 48 px. */
   .tk__lotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tk__lote--equipe { grid-column: 1 / -1; }
+  .tk__lote--combo { grid-column: auto; }
+  .tk-nota { font-size: 16px; gap: var(--space-3); }
+  .tk-nota__ast { width: 30px; height: 30px; }
   .tk__lote.tk__lote--unico { padding: var(--space-3) var(--space-2); gap: var(--space-3); }
   .tk .tk__lote--unico .tk__value { font-size: min(48px, calc(((100vw - 90px) / 2 - 36px) / 1.8)); }
   .tk .tk__lote--unico .tk__value .cur { display: inline; margin: 0 0.15em 0 0; font-size: 0.45em; vertical-align: 0.65em; }
@@ -700,12 +710,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
         </div>
         <div class="tk__stub">
           <div class="tk__lotes"><div class="tk__lote tk__lote--unico"><p class="field tk__lab">A partir de</p><p class="tk__value"><span class="cur">R$</span>77</p></div>
-            <a class="tk__lote tk__lote--botao field" href="https://pay.hotmart.com/O108614485S?off=dk9pz2a3"><span class="tk__combo-tag">Combo 10%&nbsp;OFF&nbsp;\</span><span class="tk__combo-nome">A Grande Virada</span><span class="tk__combo-sub">[&nbsp;Oficina Criativa + Ritual de Ano&nbsp;Novo&nbsp;]</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-            <a class="tk__lote tk__lote--botao tk__lote--equipe field" href="https://wa.me/message/EU4VCDBX7WORH1"><span>Se você já comprou o workshop e quer comprar o combo completo, clique aqui para falar com a nossa equipe.</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+            <a class="tk__lote tk__lote--botao tk__lote--combo field" href="https://pay.hotmart.com/O108614485S?off=dk9pz2a3"><span class="tk__combo-tag">Combo 10%&nbsp;OFF&nbsp;\</span><span class="tk__combo-nome">A Grande Virada</span><span class="tk__combo-sub">[&nbsp;Oficina Criativa + Ritual de Ano&nbsp;Novo&nbsp;]</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
           </div>
           <a class="ac-btn ac-btn--destaque ac-btn--xl label tk__btn" href="https://pay.hotmart.com/E108613285W?off=0figcn62" data-checkout><span>Quero participar do ritual</span><span aria-hidden="true">→</span></a>
         </div>
       </article>
+      <a class="tk-nota" href="https://wa.me/message/EU4VCDBX7WORH1"><svg class="tk-nota__ast" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="5"><path d="M20 2v36"/><path d="M4.4 11l31.2 18"/><path d="M4.4 29l31.2-18"/></g></svg><span>Se você já comprou o workshop e quer comprar o combo completo, clique aqui para falar com a nossa equipe.</span></a>
     </div>
   </div>
 </section>
@@ -859,12 +869,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
         </div>
         <div class="tk__stub">
           <div class="tk__lotes"><div class="tk__lote tk__lote--unico"><p class="field tk__lab">A partir de</p><p class="tk__value"><span class="cur">R$</span>77</p></div>
-            <a class="tk__lote tk__lote--botao field" href="https://pay.hotmart.com/O108614485S?off=dk9pz2a3"><span class="tk__combo-tag">Combo 10%&nbsp;OFF&nbsp;\</span><span class="tk__combo-nome">A Grande Virada</span><span class="tk__combo-sub">[&nbsp;Oficina Criativa + Ritual de Ano&nbsp;Novo&nbsp;]</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
-            <a class="tk__lote tk__lote--botao tk__lote--equipe field" href="https://wa.me/message/EU4VCDBX7WORH1"><span>Se você já comprou o workshop e quer comprar o combo completo, clique aqui para falar com a nossa equipe.</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+            <a class="tk__lote tk__lote--botao tk__lote--combo field" href="https://pay.hotmart.com/O108614485S?off=dk9pz2a3"><span class="tk__combo-tag">Combo 10%&nbsp;OFF&nbsp;\</span><span class="tk__combo-nome">A Grande Virada</span><span class="tk__combo-sub">[&nbsp;Oficina Criativa + Ritual de Ano&nbsp;Novo&nbsp;]</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
           </div>
         </div>
       </article>
     </div>
+
+    <a class="tk-nota" href="https://wa.me/message/EU4VCDBX7WORH1"><svg class="tk-nota__ast" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="5"><path d="M20 2v36"/><path d="M4.4 11l31.2 18"/><path d="M4.4 29l31.2-18"/></g></svg><span>Se você já comprou o workshop e quer comprar o combo completo, clique aqui para falar com a nossa equipe.</span></a>
 
     <div class="final__cta">
       <a class="ac-btn ac-btn--destaque ac-btn--xl label" href="https://pay.hotmart.com/E108613285W?off=0figcn62" data-checkout><span>Quero participar do ritual</span><span aria-hidden="true">→</span></a>

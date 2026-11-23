@@ -353,6 +353,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .tk__lote--botao:hover { background: var(--combo-hover); border-color: var(--combo-hover); }
 /* a seta encosta à direita, na última linha do texto (ou logo abaixo, se não couber) */
 .tk__seta { float: right; width: 18px; height: 12px; margin: 2px 0 0 var(--space-2); }
+/* combo: "COMBO 10% OFF" em destaque, no estilo do título do ingresso; nome do combo menor; o que ele inclui entre colchetes */
+.tk__combo-tag { display: block; font-family: var(--font-sans); font-size: 20px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; }
+.tk__combo-nome { display: block; margin: var(--space-2) 0 var(--space-1); font-family: var(--font-sans); font-size: 14px; line-height: 1.1; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
 @media (max-width: 719px) {
   .tk__row { grid-template-columns: 34px minmax(0, 1fr) 96px; }
   .tk__title { font-size: 22px; }
@@ -697,7 +700,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
         </div>
         <div class="tk__stub">
           <div class="tk__lotes"><div class="tk__lote tk__lote--unico"><p class="field tk__lab">A partir de</p><p class="tk__value"><span class="cur">R$</span>77</p></div>
-            <a class="tk__lote tk__lote--botao field" href="https://pay.hotmart.com/O108614485S"><span>Participantes do workshop “A Vida que Vem Depois” têm 10% OFF no valor total dos dois produtos. Para comprar o combo, clique aqui.</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+            <a class="tk__lote tk__lote--botao field" href="https://pay.hotmart.com/O108614485S"><span class="tk__combo-tag">Combo 10%&nbsp;OFF&nbsp;\</span><span class="tk__combo-nome">A Grande Virada</span><span class="tk__combo-sub">[&nbsp;Oficina Criativa + Ritual de Ano&nbsp;Novo&nbsp;]</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
             <a class="tk__lote tk__lote--botao tk__lote--equipe field" href="https://wa.me/message/EU4VCDBX7WORH1"><span>Se você já comprou o workshop e quer comprar o combo completo, clique aqui para falar com a nossa equipe.</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
           </div>
           <a class="ac-btn ac-btn--destaque ac-btn--xl label tk__btn" href="https://pay.hotmart.com/E108613285W?off=0figcn62" data-checkout><span>Quero participar do ritual</span><span aria-hidden="true">→</span></a>
@@ -856,7 +859,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
         </div>
         <div class="tk__stub">
           <div class="tk__lotes"><div class="tk__lote tk__lote--unico"><p class="field tk__lab">A partir de</p><p class="tk__value"><span class="cur">R$</span>77</p></div>
-            <a class="tk__lote tk__lote--botao field" href="https://pay.hotmart.com/O108614485S"><span>Participantes do workshop “A Vida que Vem Depois” têm 10% OFF no valor total dos dois produtos. Para comprar o combo, clique aqui.</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+            <a class="tk__lote tk__lote--botao field" href="https://pay.hotmart.com/O108614485S"><span class="tk__combo-tag">Combo 10%&nbsp;OFF&nbsp;\</span><span class="tk__combo-nome">A Grande Virada</span><span class="tk__combo-sub">[&nbsp;Oficina Criativa + Ritual de Ano&nbsp;Novo&nbsp;]</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
             <a class="tk__lote tk__lote--botao tk__lote--equipe field" href="https://wa.me/message/EU4VCDBX7WORH1"><span>Se você já comprou o workshop e quer comprar o combo completo, clique aqui para falar com a nossa equipe.</span><svg class="tk__seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h19M13.5 1.5 20.5 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
           </div>
         </div>

@@ -30,8 +30,8 @@ var WORKSHOP = "https://pay.hotmart.com/B108448449W?off=orwguqgz&checkoutMode=10
    Tamanho dos blocos de imagem. Troque aqui e todos mudam.
    ============================================================ */
 :root {
-  --convite-altura: 480px;     /* imagem01 no computador · sugestão 2400 x 960 px */
-  --convite-ratio-cel: 5 / 2;  /* imagem01 no tablet e no celular */
+  --capa-altura: 100svh;       /* imagem01 ocupa a tela inteira, no computador e no celular */
+  --capa-veu: rgba(0, 0, 0, 0.25); /* véu escuro sobre a imagem01 para o título claro aparecer · 0 tira o véu */
   --ratio-simbolo: 1 / 1;      /* imagem02 a imagem08 · quadradas · sugestão 600 x 600 px */
   --destaque: #8EA9D8;         /* azul Pantone 2121 U · cor dos botões de compra */
   --destaque-hover: #7391C8;   /* o mesmo azul, mais escuro, ao passar o mouse */
@@ -210,8 +210,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .ac-media__bar { position: absolute; background: var(--bar); }
 .ac-media__bar--left { left: calc(-1 * var(--stroke-bar)); top: 0; width: var(--stroke-bar); height: 72%; }
 .ac-media__cap { margin-top: var(--space-2); color: var(--ink-muted); }
-.r-convite { aspect-ratio: var(--convite-ratio-cel); }
-@media (min-width: 1101px) { .r-convite { aspect-ratio: auto; height: var(--convite-altura); } }
 .r-simbolo { aspect-ratio: var(--ratio-simbolo); }
 
 /* PosterBlock (barra vertical do título de cartaz) */
@@ -255,11 +253,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 .muted { color: var(--ink-muted); }
 .text { max-width: var(--layout-text); }
 
+
+/* capa · imagem01 de ponta a ponta, na altura da tela, com título, frase e botão no meio */
+.capa { position: relative; display: grid; place-items: center; min-height: var(--capa-altura); overflow: hidden; background: var(--base-grafite); color: var(--base-papel); text-align: center; }
+.capa__img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.capa__img::after { content: ""; position: absolute; inset: 0; background: var(--capa-veu); }
+.capa .ac-media__ph { color: var(--base-papel); text-align: left; z-index: 1; }
+.capa__conteudo { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: var(--space-5); padding: var(--space-8) var(--space-5); max-width: 1000px; }
+.capa__titulo { font-family: var(--font-sans); font-size: 140px; line-height: 0.9; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; text-align: center; }
+/* mesma fonte de "Ritual de Ano Novo inspirado nos ritos babilônicos" */
+.capa__frase { font-family: var(--font-sans); font-size: 45px; line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-align: center; }
+.capa__btn { margin-top: var(--space-3); background: transparent; color: var(--base-papel); border-color: var(--base-papel); }
+.capa__btn:hover { background: var(--base-papel); color: var(--base-tinta); }
+@media (max-width: 719px) {
+  .capa__titulo { font-size: min(64px, calc((100vw - 48px) / 5.6)); }
+  .capa__frase { font-size: 30px; line-height: 1.05; letter-spacing: -0.025em; }
+  .capa__btn { width: auto; max-width: 100%; justify-content: center; gap: var(--space-3); }
+}
 /* 00 · abertura */
-.hero__media { margin-bottom: var(--space-7); }
-.hero__grid { row-gap: var(--space-6); }
-/* abertura empilhada em todos os dispositivos: nome em cima, e tudo o que vem depois logo abaixo dele */
-.hero__title { grid-column: 1 / -1; text-transform: uppercase; font-weight: 900; }
+/* abertura: frase, texto de apoio e caixa de detalhes, logo abaixo da capa */
 .hero__copy { grid-column: 1 / -1; max-width: 900px; display: flex; flex-direction: column; gap: var(--space-6); }
 .hero__headline { font-family: var(--font-sans); font-size: 45px; line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; }
 .hero__sub { margin-top: calc(-1 * var(--space-3)); font-size: 27px; }  /* 5 px a mais que o padrão de 22 px, em todos os dispositivos */
@@ -452,9 +464,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 @media (max-width: 719px) {
   .grid12 { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .grid12 > * { grid-column: 1 / -1; }
-  .hero__media { margin-bottom: var(--space-6); }
-  .hero__title { font-size: min(52px, calc((100vw - 48px) / 6.3)); }
-  .hero__grid { row-gap: var(--space-5); }
   .hero__headline { font-size: 30px; line-height: 1.05; letter-spacing: -0.025em; }
   .hero__sub { margin-top: 0; }
   .ficha > div { padding: var(--space-3) var(--space-3) var(--space-4); }
@@ -501,37 +510,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 <main>
 
 <!-- ============================================================
+     CAPA · imagem01 em tela cheia, com o título no meio
+     ============================================================ -->
+<section class="capa">
+  <div class="ac-media__frame capa__img" data-img="imagem01" data-alt="Imagem de capa do Akitu: Ritual da Virada">
+    <span class="ac-media__ph caption">imagem01 · tela cheia · sugestão 2400 × 1600 px · deixe o centro livre para o título</span>
+  </div>
+  <div class="capa__conteudo">
+    <h1 class="capa__titulo" aria-label="Akitu">A K I T U</h1>
+    <p class="capa__frase"><i>Ḫegallu</i>, que haja abundância</p>
+    <a class="ac-btn ac-btn--l label capa__btn" href="https://pay.hotmart.com/E108613285W?off=0figcn62" data-checkout><span>Quero participar do ritual</span><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ============================================================
      SESSÃO 00 · CONVITE
      ============================================================ -->
 <section class="ac-section ac-section--hero" data-theme="papel">
   <div class="ac-section__inner">
-    <div>
-      <figure class="ac-media hero__media">
-        <div class="ac-media__frame r-convite" data-img="imagem01" data-alt="Imagem de convite do Akitu: Ritual da Virada">
-          <span class="ac-media__ph caption">imagem01 · 2400 × 960 px · centro seguro</span>
-          <span class="ac-media__bar ac-media__bar--left" aria-hidden="true"></span>
-        </div>
-      </figure>
+    <div class="hero__copy">
+      <p class="hero__headline">Ritual de Ano Novo inspirado nos ritos babilônicos.</p>
+      <p class="lead subtitulo hero__sub">Ritual da Virada no Solstício de Verão, para queimar o peso do passado e decretar as vitórias para o próximo ano.</p>
 
-      <div class="grid12 hero__grid">
-        <h1 class="display-l hero__title">Akitu</h1>
-
-        <div class="hero__copy">
-          <p class="hero__headline">Ritual de Ano Novo inspirado nos ritos babilônicos.</p>
-          <p class="lead subtitulo hero__sub">Ritual da Virada no Solstício de Verão, para queimar o peso do passado e decretar as vitórias para o próximo ano.</p>
-
-          <dl class="ficha">
-            <div><dt class="field">Data</dt><dd class="typed">Seg. 21.12.2026</dd></div>
-            <div><dt class="field">Horário</dt><dd class="typed"><span>21h</span><span class="caption">( Brasília )</span></dd></div>
-            <div><dt class="field">Formato</dt><dd class="typed">Ritual coletivo</dd></div>
-            <div><dt class="field">Participação</dt><dd class="typed">À distância</dd></div>
-          </dl>
-
-          <div>
-            <a class="ac-btn ac-btn--destaque ac-btn--xl label" href="https://pay.hotmart.com/E108613285W?off=0figcn62" data-checkout><span>Quero participar do ritual</span><span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </div>
+      <dl class="ficha">
+        <div><dt class="field">Data</dt><dd class="typed">Seg. 21.12.2026</dd></div>
+        <div><dt class="field">Horário</dt><dd class="typed"><span>21h</span><span class="caption">( Brasília )</span></dd></div>
+        <div><dt class="field">Formato</dt><dd class="typed">Ritual coletivo</dd></div>
+        <div><dt class="field">Participação</dt><dd class="typed">À distância</dd></div>
+      </dl>
     </div>
   </div>
 </section>
